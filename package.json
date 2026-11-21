@@ -1,10 +1,10 @@
 {
-  "name": "goated-tizenbrew",
-  "appName": "Goated",
-  "version": "0.5.0",
-  "description": "TV remote navigation and playback compatibility for Goated on Tizen and Android TV.",
+  "name": "stellar-tv",
+  "appName": "Stellar",
+  "version": "1.0.0",
+  "description": "TV remote navigation and playback compatibility for Stellar on Tizen and Android TV.",
   "packageType": "mods",
-  "websiteURL": "https://goated.cx/",
+  "websiteURL": "https://stellar.gdn/",
   "main": "main.js",
   "keys": [
     "MediaPlayPause",
@@ -19,13 +19,14 @@
   "license": "LGPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ticklect/goated-tizenbrew.git"
+    "url": "git+https://github.com/Ticklect/stellar-tv.git"
   },
   "bugs": {
-    "url": "https://github.com/Ticklect/goated-tizenbrew/issues"
+    "url": "https://github.com/Ticklect/stellar-tv/issues"
   },
-  "homepage": "https://github.com/Ticklect/goated-tizenbrew#readme",
+  "homepage": "https://github.com/Ticklect/stellar-tv#readme",
   "keywords": [
+    "stellar",
     "tizen",
     "tizenbrew",
     "samsung-tv",
@@ -58,6 +59,7 @@
     "node": ">=20.19"
   },
   "devDependencies": {
+    "acorn": "^8.18.0",
     "eslint": "10.8.1",
     "prettier": "3.9.6"
   }

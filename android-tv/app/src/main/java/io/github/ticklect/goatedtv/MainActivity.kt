@@ -89,6 +89,9 @@ class MainActivity : Activity() {
             javaScriptEnabled = true
             domStorageEnabled = true
             mediaPlaybackRequiresUserGesture = false
+            textZoom = 100
+            builtInZoomControls = false
+            displayZoomControls = false
             allowFileAccess = false
             allowContentAccess = false
             @Suppress("DEPRECATION")
@@ -101,7 +104,6 @@ class MainActivity : Activity() {
             setGeolocationEnabled(false)
             userAgentString = "$userAgentString GoatedAndroidTV/${BuildConfig.VERSION_NAME}"
         }
-
         CookieManager.getInstance().apply {
             setAcceptCookie(true)
             setAcceptThirdPartyCookies(browser, false)
@@ -124,7 +126,10 @@ class MainActivity : Activity() {
                 injectedPageUrl = null
                 hideError()
             },
-            onTrustedPageReady = ::injectCompatibilityScripts,
+            onTrustedPageReady = { readyBrowser ->
+                progressBar.visibility = View.GONE
+                injectCompatibilityScripts(readyBrowser)
+            },
             onMainFrameError = ::showError,
             onRenderProcessGone = {
                 savedWebState = null
@@ -166,7 +171,7 @@ class MainActivity : Activity() {
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val remoteKey = RemoteKeyMapper.fromAndroidKeyCode(event.keyCode)
             ?: return super.dispatchKeyEvent(event)
-        if (remoteKey.key == "BrowserBack" && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        if (event.keyCode == KeyEvent.KEYCODE_BACK && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             return super.dispatchKeyEvent(event)
         }
         TvLog.debug(
@@ -184,8 +189,20 @@ class MainActivity : Activity() {
         }
         if (!scriptsReady) return super.dispatchKeyEvent(event)
 
-        dispatchRemoteKey(remoteKey)
+        val fallbackEvent = KeyEvent(event)
+        dispatchRemoteKey(remoteKey) { handled ->
+            if (!handled) dispatchUnhandledKeyToWebView(fallbackEvent)
+        }
         return true
+    }
+
+    private fun dispatchUnhandledKeyToWebView(event: KeyEvent) {
+        val browser = webView ?: return
+        TvLog.debug("Web key was not handled; forwarding ${event.keyCode} to WebView")
+        browser.dispatchKeyEvent(event)
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            browser.dispatchKeyEvent(KeyEvent.changeAction(event, KeyEvent.ACTION_UP))
+        }
     }
 
     private fun handleBackKey(remoteKey: WebRemoteKey) {
@@ -322,6 +339,6 @@ class MainActivity : Activity() {
     }
 
     private companion object {
-        const val HOME_URL = "https://goated.cx/"
+        const val HOME_URL = "https://stellar.gdn/"
     }
 }

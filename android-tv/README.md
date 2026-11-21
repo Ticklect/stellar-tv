@@ -1,8 +1,16 @@
 # Android TV build
 
-This directory contains the native Android TV / Google TV host. It opens the real `https://goated.cx/` site in a fullscreen WebView and adapts Android D-pad and media keys to the repository's existing TV-navigation contract.
+This directory contains the native Android TV / Google TV host. It opens the real `https://stellar.gdn/` site in a fullscreen WebView and adapts Android D-pad and media keys to the repository's existing TV-navigation contract.
 
 It does not contain a copy of the target site or media. The root Tizen/TizenBrew package remains independent and unchanged in structure.
+
+## TV behavior
+
+- The first available **Play**, **Resume**, or **Watch** action receives focus after startup.
+- D-pad focus uses a high-contrast outline, including an inset outline on clipped poster cards.
+- Left and Right adjust a focused subtitle slider by its declared step. Up and Down leave the slider and move to the adjacent setting.
+- Dialogs keep navigation inside the active layer and restore the previously focused control when they close.
+- Android leaves WebView scaling under the page and device defaults used by v0.5.0, while a targeted Android-only hero-height rule keeps the first content rows at a sensible position. It does not alter the Tizen module or the website outside this Android host.
 
 ## Build
 
@@ -16,16 +24,39 @@ On Windows, use `gradlew.bat`. The debug APK is written to `app/build/outputs/ap
 
 ## Install on an Android TV or Google TV
 
-The exact setting names vary by manufacturer. Keep the TV and computer on the same local network when using wireless ADB.
+### Current Stellar test build
 
-### 1. Enable developer options
+GitHub Actions uploads the debug APK as **`stellar-android-tv-debug`**. Use it to test changes from a specific CI run.
+
+### Recommended: Downloader app
+
+This installs the signed v1.0.0 release and does not require a computer:
+
+1. Install and open **Downloader by AFTVnews** on the Android TV or Google TV device.
+2. Enter code **`3308586`**.
+3. Download the Stellar TV APK.
+4. If Android asks for permission, allow Downloader to install unknown apps.
+5. Return to Downloader and install the APK.
+6. Launch **Stellar TV** from the TV's Apps screen.
+
+You can also open [aftv.news/3308586](https://aftv.news/3308586). Check the latest GitHub release if a newer version is available.
+
+### Alternative: direct GitHub download
+
+Download the signed [`stellar-android-tv-v1.0.0.apk`](https://github.com/Ticklect/stellar-tv/releases/download/v1.0.0/stellar-android-tv-v1.0.0.apk) directly from [GitHub Release v1.0.0](https://github.com/Ticklect/stellar-tv/releases/tag/v1.0.0).
+
+### Alternative: ADB installation
+
+ADB is intended for advanced users and developers. Download the signed release APK above before continuing. Setting names vary by manufacturer, and the TV and computer should be on the same local network when using wireless ADB.
+
+#### 1. Enable developer options
 
 1. Open the TV's **Settings**.
 2. Open **System > About** on Google TV, or **Device Preferences > About** on many Android TV devices.
 3. Highlight **Android TV OS build** or **Build**, then press OK seven times.
 4. Return to Settings and open **Developer options**.
 
-### 2. Enable debugging and connect ADB
+#### 2. Enable debugging and connect ADB
 
 For devices with **Wireless debugging**:
 
@@ -50,7 +81,18 @@ adb devices
 
 Port `5555` is not universal. Use the address and port shown by the TV or follow the device manufacturer's debugging instructions.
 
-### 3. Build and install
+#### 3. Install the release APK
+
+From the directory containing the downloaded APK, install or update it without clearing the saved session:
+
+```sh
+adb install -r stellar-android-tv-v1.0.0.apk
+```
+
+The TV may display an installation confirmation. After installation, open **Stellar TV** from the TV's Apps screen.
+
+<details>
+<summary>Developer-only: build and install a debug APK</summary>
 
 From this `android-tv` directory, build the debug APK:
 
@@ -58,19 +100,23 @@ From this `android-tv` directory, build the debug APK:
 ./gradlew testDebugUnitTest lintDebug assembleDebug
 ```
 
-On Windows, run `gradlew.bat testDebugUnitTest lintDebug assembleDebug` instead. Install or update the APK without clearing its saved session:
+On Windows, run `gradlew.bat testDebugUnitTest lintDebug assembleDebug`. Then install it with:
 
 ```sh
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The TV may display an installation confirmation. After installation, open **Goated TV (Unofficial)** from the TV's Apps screen. A debug build can also be launched from ADB with:
+A debug build can also be launched from ADB with:
 
 ```sh
 adb shell monkey -p io.github.ticklect.goatedtv.debug -c android.intent.category.LEANBACK_LAUNCHER 1
 ```
 
-### 4. Test the remote
+Debug APKs use a local Android debug key and are for development testing only. They are not the recommended installation method and cannot update a differently signed public release APK.
+
+</details>
+
+#### 4. Test the remote
 
 Confirm that:
 
@@ -79,6 +125,9 @@ Confirm that:
 - Back closes an open dialog or returns to the previous page before leaving the app.
 - Play/Pause, Rewind, and Fast Forward work after a video starts.
 - Fullscreen video opens and exits correctly.
+- Left/Right adjusts sliders and select controls; Up/Down leaves the control and continues through settings.
+- Controller A/Select/Space activates, while controller B/Escape behaves like Back.
+- Volume, power, TV input, channel, guide, and voice-assistant keys remain controlled by Android or the television.
 
 ### Troubleshooting
 
@@ -103,7 +152,7 @@ The tag-artifact workflow expects the keystore itself as a base64-encoded `GOATE
 
 ## Security model
 
-- HTTPS-only navigation for Goated pages; ordinary external web links leave the app.
+- HTTPS-only navigation for Stellar pages; ordinary external web links leave the app.
 - TLS errors are cancelled, never bypassed.
 - File/content access, universal file URL access, geolocation, WebView permission requests, mixed content, and JavaScript-opened windows are disabled.
 - No `addJavascriptInterface` bridge is exposed to web content.

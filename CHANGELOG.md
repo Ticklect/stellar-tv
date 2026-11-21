@@ -1,8 +1,75 @@
 # Changelog
 
-All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) while the public API remains pre-1.0.
+All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Added
+
+- A syntax regression check keeps the injected Tizen module parseable as ES2017 instead of accidentally introducing newer JavaScript syntax.
+- A Tizen 4 rescue mode applies Chromium-56-safe fallback styling to Stellar's server-rendered pages, identifies poster rails for TV navigation, and forces safe same-site links through full-page navigation instead of relying on the modern client router.
+
+### Changed
+
+- Documented the reported Tizen 4.0 / Chromium 56 incompatibility with Stellar's current live Next.js/Tailwind payload.
+
+### Fixed
+
+- On Tizen, preserve existing Stellar site settings while forcing the site's `enableAdsV2` preference off and reloading once, preventing the live page's click-ad loader from being re-injected on the clean load.
+
+## [1.0.0] - 2026-09-08
+
+### Changed
+
+- First stable Stellar TV release for `https://stellar.gdn/`.
+- Uses the supplied Stellar star-and-orbit artwork as the canonical Android TV launcher icon.
+- Synchronizes the TizenBrew package and Android TV app at version `1.0.0`.
+- Removes the temporary v0.5.3 icon-repair and release workflows.
+
+## [0.5.3] - 2026-09-08
+
+### Changed
+
+- Rebranded the user-facing Tizen and Android TV application from Goated to Stellar after the target website moved to `stellar.gdn`.
+- Replaced the Android launcher icon with the provided Stellar star-and-orbit artwork.
+- Renamed the repository/package metadata and release artifacts to Stellar naming while preserving the Android package ID and signing identity for upgrades.
+- Updated GitHub/install links for the renamed `Ticklect/stellar-tv` repository.
+
+### Fixed
+
+- Point both TV hosts and trusted navigation policy at `https://stellar.gdn/`.
+
+## [0.5.2] - 2026-08-13
+
+### Added
+
+- Broader Android TV remote mappings for controller Select/B/Start, keyboard Space/Escape, headset play/pause, alternate media seek/close keys, Menu, Info, and Captions.
+- Focus discovery for ARIA switches, tabs, menu items, options, checkboxes, radios, comboboxes, and editable controls.
+- Remote adjustment for native select controls, including disabled-option skipping and edge clamping.
+
+### Fixed
+
+- Restore v0.5.0's device-default Android WebView scaling. The density-derived zoom added in v0.5.1 shrank the entire site—including player controls—far below a readable size on some real TVs.
+- Forward mapped Android keys back to the WebView when the TV layer does not handle them, preserving native control behavior.
+- Register only media and shortcut keys that a Samsung TV reports as supported, with per-key fallback if batch registration fails.
+
+## [0.5.1] - 2026-08-12
+
+### Added
+
+- Official goat artwork for density-specific legacy launcher icons, adaptive icons, and a dedicated 320 x 180 Android TV banner.
+- Unit coverage for TV viewport scaling, modal navigation scoring, and native subtitle-slider stepping and clamping.
+
+### Changed
+
+- Scale the Android WebView for readable 720p, 1080p, and 4K TV layouts without changing the Tizen or website presentation.
+- Prefer Play, Resume, or Watch as the initial Android TV focus target once delayed page content becomes available.
+
+### Fixed
+
+- Draw a high-contrast inset focus state on clipped poster surfaces, including Continue Watching cards.
+- Route Android remote events to the focused control so native range inputs respond to Left and Right, while Up and Down continue through the settings dialog.
+- Prefer the nearest settings row during vertical modal navigation and restore focus to the Settings button after the dialog closes.
 
 ## [0.5.0] - 2026-08-11
 
@@ -90,7 +157,9 @@ This version corresponds to commit `b04665e`; it was not tagged in the repositor
 
 This version corresponds to commit `981fcdb`; it was not tagged in the repository.
 
-[Unreleased]: https://github.com/Ticklect/goated-tizenbrew/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Ticklect/goated-tizenbrew/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/Ticklect/goated-tizenbrew/releases/tag/v0.5.2
+[0.5.1]: https://github.com/Ticklect/goated-tizenbrew/releases/tag/v0.5.1
 [0.5.0]: https://github.com/Ticklect/goated-tizenbrew/releases/tag/v0.5.0
 [0.4.1]: https://github.com/Ticklect/goated-tizenbrew/releases/tag/v0.4.1
 [0.4.0]: https://github.com/Ticklect/goated-tizenbrew/releases/tag/v0.4.0
