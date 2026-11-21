@@ -24,26 +24,22 @@ On Windows, use `gradlew.bat`. The debug APK is written to `app/build/outputs/ap
 
 ## Install on an Android TV or Google TV
 
-> **Current source note:** current source builds are branded **Stellar TV** and open `stellar.gdn`. The signed `v0.5.2` release below predates the rebrand and still carries the previous Goated name and artwork.
-
 ### Current Stellar test build
 
-GitHub Actions uploads the current debug APK as **`stellar-android-tv-debug`**. Use that artifact to test the Stellar source before the next signed release.
+GitHub Actions uploads the debug APK as **`stellar-android-tv-debug`**. Use it to test changes from a specific CI run.
 
 ### Recommended: Downloader app
 
-This is the easiest installation method for the published v0.5.2 release and does not require a computer:
+This installs the signed v1.0.0 release and does not require a computer:
 
 1. Install and open **Downloader by AFTVnews** on the Android TV or Google TV device.
-2. Enter code **`1531040`**.
+2. Enter code **`3308586`**.
 3. Download the Stellar TV APK.
 4. If Android asks for permission, allow Downloader to install unknown apps.
 5. Return to Downloader and install the APK.
 6. Launch **Stellar TV** from the TV's Apps screen.
 
-You can also open the clickable Downloader link: [https://aftv.news/1531040](https://aftv.news/1531040).
-
-> **Version note:** Code `1531040` points directly to the signed **v0.5.2** APK.
+You can also open [aftv.news/3308586](https://aftv.news/3308586). Check the latest GitHub release if a newer version is available.
 
 ### Alternative: direct GitHub download
 
@@ -93,7 +89,7 @@ From the directory containing the downloaded APK, install or update it without c
 adb install -r stellar-android-tv-v1.0.0.apk
 ```
 
-The TV may display an installation confirmation. After installation, open **Goated TV (Unofficial)** from the TV's Apps screen.
+The TV may display an installation confirmation. After installation, open **Stellar TV** from the TV's Apps screen.
 
 <details>
 <summary>Developer-only: build and install a debug APK</summary>
